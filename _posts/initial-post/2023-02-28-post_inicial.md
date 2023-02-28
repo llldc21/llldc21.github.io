@@ -2,7 +2,8 @@
 layout: post
 title:  "Post Inicial"
 date:   2023-02-28 08:39:00 +0300
-categories:
+categories: [blog]
+tags: [blog]
 ---
 
 ## Olá, mundo!
