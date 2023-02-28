@@ -1,29 +1,17 @@
 ---
 layout: post
-title:  "Post inicial"
-date:   2023-02-28 03:20:20 +0000
-categories: jekyll update
+title:  "Post Inicial"
+date:   2023-02-28 08:39:00 +0300
+categories:
 ---
-You’ll find this post in your `_posts` directory. Go ahead and edit it and re-build the site to see your changes. You can rebuild the site in many different ways, but the most common way is to run `jekyll serve`, which launches a web server and auto-regenerates your site when a file is updated.
 
-Jekyll requires blog post files to be named according to the following format:
+## Olá mundo!
+Há alguns anos atrás eu decidi que iria criar um blog pra falar minhas besteiras e percepções sobre vida, programação e trabalho, mas uma coisa que eu não imaginava acabou acontecendo e eu que sempre procrastinei para criar essas coisas agora tenho um excelente motivo para o fazer: Desde o inicio de fevereiro desse ano eu passei na universidade para o curso de Ciência da Computação, esse curso era uma desejo meu também há algum tempo, contudo com as correrias do dia a dia acabei não conseguindo arrumar tempo para seguir esse desejo - não que agora eu tenha tempo, continuo sem tempo, mas agora inclui a faculdade nesse bolo todo.
 
-`YEAR-MONTH-DAY-title.MARKUP`
+## Primeiros passos
+Por conta disso resolvi não só ativar novamente esse desejo de ter um blog, mas também coloca-lo em pratica - o mais importante. A principio o objetivo inicial é ter um local para compartilhar minha anotações das aulas, mas futuramente planejo criar posts semanais sobre tecnologia e também um resumo básico - ou nem tanto - sobre a semana de aulas, inclusive um dos primeiros posts que pretendo fazer é justamente contando como me inscrevi, fiz a prova e passei no curso, bem como suas particularidades e curiosidades sobre a universidade e consequentemente sobre mim.
 
-Where `YEAR` is a four-digit number, `MONTH` and `DAY` are both two-digit numbers, and `MARKUP` is the file extension representing the format used in the file. After that, include the necessary front matter. Take a look at the source for this post to get an idea about how it works.
+## Não ficaremos só no tecniquês
+Saindo um pouco desse ambito, uma outra ideia que tenho é justamente postar resenhas sobre livros técnicos - e não técnicos também por que não? - que eu tenho lido nos ultimos meses, isso é bem importante pois também me forçará a manter um ritmo de estudos que eu havia perdido.
 
-Jekyll also offers powerful support for code snippets:
-
-{% highlight ruby %}
-def print_hi(name)
-  puts "Hi, #{name}"
-end
-print_hi('Tom')
-#=> prints 'Hi, Tom' to STDOUT.
-{% endhighlight %}
-
-Check out the [Jekyll docs][jekyll-docs] for more info on how to get the most out of Jekyll. File all bugs/feature requests at [Jekyll’s GitHub repo][jekyll-gh]. If you have questions, you can ask them on [Jekyll Talk][jekyll-talk].
-
-[jekyll-docs]: https://jekyllrb.com/docs/home
-[jekyll-gh]: https://github.com/jekyll/jekyll
-[jekyll-talk]: https://talk.jekyllrb.com/
+Dito isso, espero que quem quer leia esses conteudos possa tirar proveito de alguma forma. Obrigado e até mais!
