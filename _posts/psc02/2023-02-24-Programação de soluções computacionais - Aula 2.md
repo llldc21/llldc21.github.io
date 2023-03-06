@@ -81,4 +81,4 @@ A diferença entre _Double_ e _Float_ é a quantidade de bits de memoria que ele
 ## Problema
 
 Pensando nas notas que temos hoje disponivel no Brasil, devemos criar uma solução calcular a quantidade de cada nota que eu deveria devolver para o um troco. Minha solução:
-![Minha solução](https://github.com/llldc21/llldc21.github.io/blob/master/_posts/psc02/SCR-20230303-ura.png)
+![Minha solução](https://raw.githubusercontent.com/llldc21/llldc21.github.io/master/_posts/psc02/SCR-20230303-ura.png)
