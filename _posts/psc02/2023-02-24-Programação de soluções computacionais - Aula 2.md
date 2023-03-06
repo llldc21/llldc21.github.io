@@ -35,9 +35,9 @@ wAtravés desses conectivos conseguimos diretos e direcionamos o computador na t
 
 ## Simbologia para diagramas de bloco
 
-![Foto 1](/_posts/psc02/Pasted%20image%2020230224201501.png)
+![Foto 1](https://github.com/llldc21/llldc21.github.io/blob/master/_posts/psc02/Pasted%20image%2020230224201501.png)
 
-![Foto 2](/_posts/psc02/Pasted%20image%2020230224201825.png)
+![Foto 2](https://github.com/llldc21/llldc21.github.io/blob/master/_posts/psc02/Pasted%20image%2020230224201825.png)
 
 ## Programação estruturada
 
@@ -56,7 +56,7 @@ Em sua epoca, foi um grande avanço justamente por dividir as coisas(algoritmos)
   2. Realizar a soma
   3. Informar o resultado
 - Pseudolinguagem: É uma linguagem bem parecidade com uma de programação, porém não detalha a formatação de informações de entrada e saida.
-  ![Foto 3](/_posts/psc02/Pasted%20image%2020230224203326.png)
+  ![Foto 3](https://github.com/llldc21/llldc21.github.io/blob/master/_posts/psc02/Pasted%20image%2020230224203326.png)
 - Formas matematicas: Por exemplos redes neurais são criadas por analise de formas matematicas e "criam" o algoritmo com base nisso.
 
 ## Dados primitivos
