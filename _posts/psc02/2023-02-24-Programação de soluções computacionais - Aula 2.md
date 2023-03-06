@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Introdução ao desenvolvimento de software usando a linguagem Java, Hello Word em Java, variaveis, tipos de dados e  operações."
+title: "Programação de soluções computacionais - Introdução ao desenvolvimento de software usando a linguagem Java, Hello Word em Java, variaveis, tipos de dados e  operações."
 date: 2023-03-03 09:23:00 +0300
 categories: [faculdade, anotacoes, semestre1, CC, PSC]
 tags: [faculdade, anotacoes, semestre1, CC, PSC]
