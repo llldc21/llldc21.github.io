@@ -10,6 +10,10 @@
   url: /about/
   external: false
 
+- title: apps
+  url: /apps/
+  external: false
+
 - title: raquel
   url: /raquel/
   external: false
