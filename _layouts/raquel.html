@@ -8,6 +8,27 @@
   <style>
     :root {
       color-scheme: light dark;
+      --fundo-1: #fdf4f2;
+      --fundo-2: #f6dfe2;
+      --texto: #4a2a33;
+      --suave: #8a5b64;
+      --destaque: #b04a5f;
+      --borda: rgba(176, 74, 95, 0.26);
+      --cartao: rgba(255, 250, 249, 0.82);
+      --sombra: rgba(90, 25, 45, 0.14);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fundo-1: #1a1114;
+        --fundo-2: #2b171e;
+        --texto: #f4e3e6;
+        --suave: #c9a3ab;
+        --destaque: #e88a9b;
+        --borda: rgba(232, 138, 155, 0.3);
+        --cartao: rgba(38, 22, 27, 0.78);
+        --sombra: rgba(0, 0, 0, 0.5);
+      }
     }
 
     * {
@@ -20,7 +41,14 @@
 
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      font-family: "Avenir Next", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--texto);
+      background:
+        radial-gradient(circle at 15% 18%, rgba(232, 138, 155, 0.2), transparent 42%),
+        radial-gradient(circle at 85% 82%, rgba(232, 138, 155, 0.16), transparent 42%),
+        linear-gradient(160deg, var(--fundo-1), var(--fundo-2));
+      background-attachment: fixed;
     }
 
     .gate {
@@ -34,44 +62,91 @@
     .gate-form {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 14px;
       width: 100%;
-      max-width: 320px;
+      max-width: 340px;
+      padding: 36px 28px 28px;
+      background: var(--cartao);
+      border: 1px solid var(--borda);
+      border-radius: 20px;
+      box-shadow: 0 20px 50px var(--sombra);
+      backdrop-filter: blur(6px);
     }
 
     .gate-form h1 {
-      margin: 0 0 4px;
-      font-size: 1.5rem;
+      margin: 0;
+      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      font-size: clamp(2rem, 7vw, 2.75rem);
+      font-weight: 500;
+      letter-spacing: 0.02em;
       text-align: center;
     }
 
+    .gate-form .gate-subtitulo {
+      margin: -6px 0 0;
+      font-size: 0.95rem;
+      font-style: italic;
+      text-align: center;
+      color: var(--suave);
+    }
+
+    .gate-coracao {
+      margin: 2px 0 6px;
+      font-size: 0.95rem;
+      line-height: 1;
+      letter-spacing: 0.6em;
+      text-align: center;
+      color: var(--destaque);
+    }
+
     .gate-form label {
-      font-size: 0.875rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--suave);
     }
 
     .gate-form input,
     .gate-form button {
       width: 100%;
-      padding: 10px 12px;
+      padding: 12px 14px;
       font-size: 1rem;
       font-family: inherit;
-      border: 1px solid #767676;
-      border-radius: 6px;
-      background: transparent;
+      border-radius: 12px;
       color: inherit;
     }
 
+    .gate-form input {
+      border: 1px solid var(--borda);
+      background: transparent;
+    }
+
+    .gate-form input:-webkit-autofill {
+      -webkit-text-fill-color: var(--texto);
+      transition: background-color 9999s ease-out;
+    }
+
     .gate-form button {
+      border: 0;
+      background: var(--destaque);
+      color: #fff;
+      font-weight: 600;
+      letter-spacing: 0.02em;
       cursor: pointer;
+      transition: filter 0.2s ease, transform 0.2s ease;
     }
 
     .gate-form button:hover {
-      border-color: currentColor;
+      filter: brightness(0.94);
+    }
+
+    .gate-form button:active {
+      transform: scale(0.99);
     }
 
     .gate-form input:focus-visible,
     .gate-form button:focus-visible {
-      outline: 2px solid currentColor;
+      outline: 2px solid var(--destaque);
       outline-offset: 2px;
     }
 
@@ -79,19 +154,80 @@
       min-height: 1.2em;
       margin: 0;
       font-size: 0.875rem;
-      color: #c62828;
+      text-align: center;
+      color: #b3261e;
+    }
+
+    .gate-voltar {
+      align-self: center;
+      font-size: 0.8rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--suave);
+    }
+
+    .gate-voltar:hover {
+      color: var(--destaque);
+    }
+
+    .gate-voltar:focus-visible {
+      outline: 2px solid var(--destaque);
+      outline-offset: 2px;
     }
 
     @media (prefers-color-scheme: dark) {
       .gate-erro {
-        color: #ff8a80;
+        color: #ffb4ab;
       }
     }
 
     #carousel {
-      position: relative;
-      width: 100vw;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
       height: 100vh;
+      height: 100dvh;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(176, 74, 95, 0.28), transparent 55%),
+        radial-gradient(circle at 50% 100%, rgba(176, 74, 95, 0.18), transparent 55%),
+        #120c0e;
+    }
+
+    .foto-moldura {
+      display: flex;
+      flex-direction: column;
+      width: min(100%, 620px);
+      height: 100%;
+      max-height: 820px;
+      margin: 0;
+      padding: 16px 16px 0;
+      background: #fffaf7;
+      border-radius: 4px;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 40px 90px rgba(0, 0, 0, 0.55);
+    }
+
+    .foto-pilha {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+      background: #f7ecea;
+      border-radius: 3px;
+      box-shadow: inset 0 0 0 1px rgba(90, 25, 45, 0.08);
+    }
+
+    .foto-pilha::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      border-radius: inherit;
+      pointer-events: none;
+      box-shadow: inset 0 0 48px rgba(58, 24, 32, 0.18);
     }
 
     .mySlides {
@@ -100,7 +236,99 @@
       width: 100%;
       height: 100%;
       object-fit: contain;
-      display: none;
+      opacity: 0;
+      transition: opacity 1.1s ease;
+    }
+
+    .mySlides.ativo {
+      opacity: 1;
+    }
+
+    .foto-legenda {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 60px;
+      font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+      font-style: italic;
+      font-size: 1rem;
+      letter-spacing: 0.04em;
+      color: #6f414b;
+    }
+
+    .foto-legenda .coracao {
+      font-size: 0.8rem;
+      font-style: normal;
+      letter-spacing: 0;
+      color: #b04a5f;
+    }
+
+    #foto-contador {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.1em;
+    }
+
+    .foto-pausar,
+    .foto-voltar {
+      padding: 3px 10px;
+      border: 1px solid rgba(122, 74, 85, 0.35);
+      border-radius: 999px;
+      background: transparent;
+      color: #7a4a55;
+      font: inherit;
+      font-size: 0.7rem;
+      font-style: normal;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .foto-pausar:hover,
+    .foto-voltar:hover {
+      border-color: #b04a5f;
+    }
+
+    .foto-pausar:focus-visible,
+    .foto-voltar:focus-visible {
+      outline: 2px solid #b04a5f;
+      outline-offset: 2px;
+    }
+
+    @media (min-width: 769px) {
+      .foto-moldura {
+        transform: rotate(-0.7deg);
+      }
+    }
+
+    @media (max-width: 480px) {
+      #carousel {
+        padding: 12px;
+      }
+
+      .foto-moldura {
+        padding: 10px 10px 0;
+      }
+
+      .foto-legenda {
+        height: 52px;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mySlides {
+        transition: none;
+      }
+
+      .gate-form button {
+        transition: none;
+      }
+
+      .foto-moldura {
+        transform: none;
+      }
     }
   </style>
 </head>
@@ -109,35 +337,48 @@
   <div class="gate" id="gate">
     <form class="gate-form" id="gate-form">
       <h1>Raquel</h1>
+      <p class="gate-subtitulo">Uma homenagem feita com amor</p>
+      <div class="gate-coracao" aria-hidden="true">♥</div>
       <label for="senha">Senha</label>
       <input id="senha" name="senha" type="password" autocomplete="current-password" required autofocus>
       <button type="submit">Entrar</button>
       <p class="gate-erro" id="gate-erro" role="alert" aria-live="polite"></p>
+      <a class="gate-voltar" href="/"><span aria-hidden="true">←</span> Voltar ao início</a>
     </form>
   </div>
 
   <div id="conteudo" hidden>
-    <div id="carousel" aria-label="Fotos">
-      <img class="mySlides" src="/assets/img/raquel/foto1.jpg" alt="Foto 1">
-      <img class="mySlides" src="/assets/img/raquel/foto2.jpg" alt="Foto 2">
-      <img class="mySlides" src="/assets/img/raquel/foto3.jpg" alt="Foto 3">
-      <img class="mySlides" src="/assets/img/raquel/foto4.jpg" alt="Foto 4">
-      <img class="mySlides" src="/assets/img/raquel/foto5.jpg" alt="Foto 5">
-      <img class="mySlides" src="/assets/img/raquel/foto6.jpg" alt="Foto 6">
-      <img class="mySlides" src="/assets/img/raquel/foto7.jpg" alt="Foto 7">
-      <img class="mySlides" src="/assets/img/raquel/foto8.jpg" alt="Foto 8">
-      <img class="mySlides" src="/assets/img/raquel/foto9.jpg" alt="Foto 9">
-      <img class="mySlides" src="/assets/img/raquel/foto10.jpg" alt="Foto 10">
-      <img class="mySlides" src="/assets/img/raquel/foto11.jpg" alt="Foto 11">
-      <img class="mySlides" src="/assets/img/raquel/foto12.jpg" alt="Foto 12">
-      <img class="mySlides" src="/assets/img/raquel/foto13.jpg" alt="Foto 13">
-      <img class="mySlides" src="/assets/img/raquel/foto14.jpg" alt="Foto 14">
-      <img class="mySlides" src="/assets/img/raquel/foto15.jpg" alt="Foto 15">
-      <img class="mySlides" src="/assets/img/raquel/foto16.jpg" alt="Foto 16">
-      <img class="mySlides" src="/assets/img/raquel/foto17.jpg" alt="Foto 17">
-      <img class="mySlides" src="/assets/img/raquel/foto18.jpg" alt="Foto 18">
-      <img class="mySlides" src="/assets/img/raquel/foto19.jpg" alt="Foto 19">
-      <img class="mySlides" src="/assets/img/raquel/foto20.jpg" alt="Foto 20">
+    <div id="carousel" role="region" aria-roledescription="carrossel" aria-label="Fotos do casal">
+      <figure class="foto-moldura">
+        <div class="foto-pilha">
+          <img class="mySlides" src="/assets/img/raquel/foto1.jpg" alt="" decoding="async" fetchpriority="high">
+      <img class="mySlides" src="/assets/img/raquel/foto2.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto3.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto4.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto5.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto6.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto7.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto8.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto9.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto10.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto11.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto12.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto13.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto14.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto15.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto16.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto17.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto18.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto19.jpg" alt="" decoding="async">
+      <img class="mySlides" src="/assets/img/raquel/foto20.jpg" alt="" decoding="async">
+        </div>
+        <figcaption class="foto-legenda">
+          <span class="coracao" aria-hidden="true">♥</span>
+          <span id="foto-contador">1 / 20</span>
+          <button class="foto-pausar" id="foto-pausar" type="button">Pausar</button>
+          <a class="foto-voltar" href="/"><span aria-hidden="true">←</span> Início</a>
+        </figcaption>
+      </figure>
     </div>
   </div>
 
@@ -166,13 +407,58 @@
         if (!slides.length) {
           return;
         }
-        var indice = 0;
-        slides[0].style.display = "block";
-        setInterval(function () {
-          slides[indice].style.display = "none";
-          indice = (indice + 1) % slides.length;
-          slides[indice].style.display = "block";
-        }, 3000);
+        var contador = document.getElementById("foto-contador");
+        var botaoPausar = document.getElementById("foto-pausar");
+        var reduzir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var atual = 0;
+        var timer = null;
+        var pausado = reduzir;
+
+        function mostrar(i) {
+          slides[atual].classList.remove("ativo");
+          atual = i;
+          slides[atual].classList.add("ativo");
+          if (contador) {
+            contador.textContent = (i + 1) + " / " + slides.length;
+          }
+        }
+
+        function avancar() {
+          mostrar((atual + 1) % slides.length);
+        }
+
+        function tocar() {
+          if (!timer && !pausado) {
+            timer = setInterval(avancar, 3000);
+          }
+        }
+
+        function pausar() {
+          clearInterval(timer);
+          timer = null;
+        }
+
+        function atualizarBotao() {
+          if (botaoPausar) {
+            botaoPausar.textContent = pausado ? "Retomar" : "Pausar";
+          }
+        }
+
+        if (botaoPausar) {
+          botaoPausar.addEventListener("click", function () {
+            pausado = !pausado;
+            if (pausado) {
+              pausar();
+            } else {
+              tocar();
+            }
+            atualizarBotao();
+          });
+        }
+
+        mostrar(0);
+        atualizarBotao();
+        tocar();
       }
 
       function liberar() {
