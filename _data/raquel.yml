@@ -1,0 +1,4 @@
+# Hash SHA-256 da senha da página Raquel.
+# Gere com: ruby _tools/set-raquel-password.rb
+# Enquanto estiver vazio, a página fica bloqueada.
+password_sha256: "ca118e320fd65904ebef316dc20f1dd12d8db26d98766769d6236004ec84cd54"

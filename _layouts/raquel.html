@@ -1,191 +1,214 @@
----
-title: raquel
-permalink: /raquel/
-layout: raquel
----
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>{{ page.title | default: "Raquel" }}</title>
   <style>
+    :root {
+      color-scheme: light dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    [hidden] {
+      display: none !important;
+    }
+
     body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
       margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .gate {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 24px;
+    }
+
+    .gate-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .gate-form h1 {
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+
+    .gate-form label {
+      font-size: 0.875rem;
+    }
+
+    .gate-form input,
+    .gate-form button {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      border: 1px solid #767676;
+      border-radius: 6px;
+      background: transparent;
+      color: inherit;
+    }
+
+    .gate-form button {
+      cursor: pointer;
+    }
+
+    .gate-form button:hover {
+      border-color: currentColor;
+    }
+
+    .gate-form input:focus-visible,
+    .gate-form button:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
+    .gate-erro {
+      min-height: 1.2em;
+      margin: 0;
+      font-size: 0.875rem;
+      color: #c62828;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .gate-erro {
+        color: #ff8a80;
+      }
     }
 
     #carousel {
       position: relative;
-      width: 100%;
-      height: 100%;
+      width: 100vw;
+      height: 100vh;
     }
 
     .mySlides {
-      object-fit: contain;
       position: absolute;
-      top: 0;
-      left: 0;
+      inset: 0;
       width: 100%;
       height: 100%;
+      object-fit: contain;
       display: none;
-      animation: slideshow 10s infinite;
-    }
-
-    @keyframes slideshow {
-      0% {
-        opacity: 0;
-      }
-
-      20% {
-        opacity: 1;
-      }
-
-      80% {
-        opacity: 1;
-      }
-
-      100% {
-        opacity: 0;
-      }
-    }
-
-    #contador {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 24px;
-    }
-
-    .random-text {
-      position: absolute;
-      top: calc(50% + 40px);
-      left: 50%;
-      transform: translate(-50%, -50%);
-      font-size: 16px;
-      color: black;
-      pointer-events: none;
-      white-space: nowrap;
-    }
-
-    @media screen and (max-width: 600px) {
-      #contador {
-        font-size: 70%;
-      }
-      .random-text {
-        font-size: 70%;
-      }
     }
   </style>
 </head>
 
 <body>
-  <div id="carousel">
-    <div id="contador"></div>
-    <div class="random-text"></div>
-    <img class="mySlides" src="./img/foto1.jpg">
-    <img class="mySlides" src="./img/foto2.jpg">
-    <img class="mySlides" src="./img/foto3.jpg">
-    <img class="mySlides" src="./img/foto4.jpg">
-    <img class="mySlides" src="./img/foto5.jpg">
-    <img class="mySlides" src="./img/foto6.jpg">
-    <img class="mySlides" src="./img/foto7.jpg">
-    <img class="mySlides" src="./img/foto8.jpg">
-    <img class="mySlides" src="./img/foto9.jpg">
-    <img class="mySlides" src="./img/foto10.jpg">
-    <img class="mySlides" src="./img/foto11.jpg">
-    <img class="mySlides" src="./img/foto12.jpg">
-    <img class="mySlides" src="./img/foto13.jpg">
-    <img class="mySlides" src="./img/foto14.jpg">
-    <img class="mySlides" src="./img/foto15.jpg">
-    <img class="mySlides" src="./img/foto16.jpg">
-    <img class="mySlides" src="./img/foto17.jpg">
-    <img class="mySlides" src="./img/foto18.jpg">
-    <img class="mySlides" src="./img/foto19.jpg">
-    <img class="mySlides" src="./img/foto20.jpg">
+  <div class="gate" id="gate">
+    <form class="gate-form" id="gate-form">
+      <h1>Raquel</h1>
+      <label for="senha">Senha</label>
+      <input id="senha" name="senha" type="password" autocomplete="current-password" required autofocus>
+      <button type="submit">Entrar</button>
+      <p class="gate-erro" id="gate-erro" role="alert" aria-live="polite"></p>
+    </form>
+  </div>
+
+  <div id="conteudo" hidden>
+    <div id="carousel" aria-label="Fotos">
+      <img class="mySlides" src="/assets/img/raquel/foto1.jpg" alt="Foto 1">
+      <img class="mySlides" src="/assets/img/raquel/foto2.jpg" alt="Foto 2">
+      <img class="mySlides" src="/assets/img/raquel/foto3.jpg" alt="Foto 3">
+      <img class="mySlides" src="/assets/img/raquel/foto4.jpg" alt="Foto 4">
+      <img class="mySlides" src="/assets/img/raquel/foto5.jpg" alt="Foto 5">
+      <img class="mySlides" src="/assets/img/raquel/foto6.jpg" alt="Foto 6">
+      <img class="mySlides" src="/assets/img/raquel/foto7.jpg" alt="Foto 7">
+      <img class="mySlides" src="/assets/img/raquel/foto8.jpg" alt="Foto 8">
+      <img class="mySlides" src="/assets/img/raquel/foto9.jpg" alt="Foto 9">
+      <img class="mySlides" src="/assets/img/raquel/foto10.jpg" alt="Foto 10">
+      <img class="mySlides" src="/assets/img/raquel/foto11.jpg" alt="Foto 11">
+      <img class="mySlides" src="/assets/img/raquel/foto12.jpg" alt="Foto 12">
+      <img class="mySlides" src="/assets/img/raquel/foto13.jpg" alt="Foto 13">
+      <img class="mySlides" src="/assets/img/raquel/foto14.jpg" alt="Foto 14">
+      <img class="mySlides" src="/assets/img/raquel/foto15.jpg" alt="Foto 15">
+      <img class="mySlides" src="/assets/img/raquel/foto16.jpg" alt="Foto 16">
+      <img class="mySlides" src="/assets/img/raquel/foto17.jpg" alt="Foto 17">
+      <img class="mySlides" src="/assets/img/raquel/foto18.jpg" alt="Foto 18">
+      <img class="mySlides" src="/assets/img/raquel/foto19.jpg" alt="Foto 19">
+      <img class="mySlides" src="/assets/img/raquel/foto20.jpg" alt="Foto 20">
+    </div>
   </div>
 
   <script>
-    var slideIndex = 0;
-    var x = document.getElementsByClassName("mySlides");
-    var contadorElemento = document.getElementById("contador");
-    var dataAniversarioCasamento = new Date('2023-05-19T00:00:00-03:00');
-    var randomTextElement = document.querySelector('.random-text');
+    (function () {
+      var senhaHash = "{{ site.data.raquel.password_sha256 | default: '' }}";
+      var gate = document.getElementById("gate");
+      var conteudo = document.getElementById("conteudo");
+      var erro = document.getElementById("gate-erro");
+      var form = document.getElementById("gate-form");
+      var campo = document.getElementById("senha");
 
-    function atualizarContador() {
-      var now = new Date();
-      var utcOffset = now.getTimezoneOffset() * 60000; // Obtém o deslocamento em minutos e converte para milissegundos
-      var spOffset = 3 * 60 * 60000; // Deslocamento de 3 horas para o fuso horário de São Paulo
-      var finalNow = now.getTime() - utcOffset + spOffset; // Calcula a data e hora em São Paulo
-
-      var agora = new Date(finalNow);
-      var diferenca = dataAniversarioCasamento - agora;
-
-      var dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
-      var horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      var minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
-      var segundos = Math.floor((diferenca % (1000 * 60)) / 1000);
-
-      var showDias = dias <= 1 ? ' Dia' : ' Dias';
-      var showHoras = horas === 1 ? ' Hora' : ' Horas';
-      var showMinutos = minutos <= 1 ? ' Minuto' : ' Minutos';
-      var showSegundos = segundos <= 1 ? ' Segundo' : ' Segundos';
-
-      contadorElemento.innerHTML = `${dias + showDias} ${horas + showHoras} ${minutos + showMinutos} ${segundos + showSegundos}`;
-
-      setInterval(randomizeText(dias), 1000); // Change text every 3 seconds
-
-      if (dias <= 0) {
-        clearInterval(contadorInterval);
-        contadorElemento.innerHTML = null;
-        randomTextElement.textContent = null;
-        carousel();
-      }
-    }
-
-    var contadorInterval = setInterval(atualizarContador, 1000);
-
-    function carousel() {
-      var i;
-      var x = document.getElementsByClassName("mySlides");
-      for (i = 0; i < x.length; i++) {
-        x[i].style.display = "none";
-      }
-      slideIndex++;
-      if (slideIndex > x.length) { slideIndex = 1; }
-      x[slideIndex - 1].style.display = "block";
-      setTimeout(carousel, 2000); // Change image every 2 seconds
-    }
-
-    function randomizeText(dias) {
-      if (dias <= 0) {
-        randomTextElement.textContent = null;
-        return
+      function hex(buffer) {
+        return Array.from(new Uint8Array(buffer)).map(function (b) {
+          return b.toString(16).padStart(2, "0");
+        }).join("");
       }
 
-      var phrases = [
-        "Você é a minha felicidade em forma de pessoa.",
-        "Ao seu lado, encontro o sentido de tudo.",
-        "Nosso amor é como um abraço que aquece minha alma.",
-        "Com você, cada dia é uma aventura cheia de amor.",
-        "Seu sorriso ilumina meus dias e preenche meu coração.",
-        "Cada momento ao seu lado é uma canção de amor que nunca canso de ouvir.",
-        "Você é o meu refúgio, o lugar onde encontro paz e amor verdadeiro.",
-        "Nossa conexão é tão profunda que as palavras parecem insuficientes para descrever.",
-        "Você me completa de uma maneira que nem sabia que precisava.",
-        "Com você, sinto que posso ser totalmente eu mesmo(a) e ser amado(a) incondicionalmente."
-      ];
-      var randomPhrase = phrases[Math.floor(Math.random() * phrases.length)];
-      randomTextElement.textContent = randomPhrase;
-    }
+      function sha256(texto) {
+        var bytes = new TextEncoder().encode(texto);
+        return crypto.subtle.digest("SHA-256", bytes).then(hex);
+      }
 
+      function iniciarCarrossel() {
+        var slides = document.querySelectorAll(".mySlides");
+        if (!slides.length) {
+          return;
+        }
+        var indice = 0;
+        slides[0].style.display = "block";
+        setInterval(function () {
+          slides[indice].style.display = "none";
+          indice = (indice + 1) % slides.length;
+          slides[indice].style.display = "block";
+        }, 3000);
+      }
+
+      function liberar() {
+        gate.hidden = true;
+        conteudo.hidden = false;
+        iniciarCarrossel();
+      }
+
+      form.addEventListener("submit", function (evento) {
+        evento.preventDefault();
+        erro.textContent = "";
+        if (!senhaHash) {
+          erro.textContent = "Senha não configurada.";
+          return;
+        }
+        if (!window.crypto || !crypto.subtle) {
+          erro.textContent = "Não foi possível verificar a senha neste navegador.";
+          return;
+        }
+        sha256(campo.value).then(function (hash) {
+          if (hash === senhaHash) {
+            sessionStorage.setItem("raquel-liberado", "1");
+            liberar();
+          } else {
+            erro.textContent = "Senha incorreta.";
+            campo.select();
+          }
+        }).catch(function () {
+          erro.textContent = "Não foi possível verificar a senha neste navegador.";
+        });
+      });
+
+      if (senhaHash && sessionStorage.getItem("raquel-liberado") === "1") {
+        liberar();
+      }
+    })();
   </script>
 </body>
 
